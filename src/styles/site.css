@@ -1033,3 +1033,11 @@
 .spark .zero {
   fill: var(--rule-strong);
 }
+
+.stats-refresh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 1rem;
+}

@@ -8,6 +8,9 @@ type CounterStats = StatsSnapshot['counters'][string];
 const EMPTY: CounterStats = { total: 0, weekly: 0, monthly: 0, daily: [] };
 const fmt = (n: number) => n.toLocaleString('en-GB');
 
+/** The deploy workflow, which takes a fresh snapshot; a static page cannot start it without a token. */
+const REFRESH_URL = 'https://github.com/grapentt/personal-website/actions/workflows/github-pages.yml';
+
 /** The last 30 days of a counter as a small bar chart. */
 const Spark = ({ daily, until }: { daily: [string, number][]; until: Date }) => {
   const byDay = new Map(daily);
@@ -76,6 +79,12 @@ const StatsPage = () => {
           {snapshot === 'missing' && 'No snapshot on this build. It is fetched at every deploy; locally, run npm run stats.'}
           {data && `Snapshot from ${until.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}, refreshed daily. Live numbers: follow the ↗ links.`}
           {data && data.failed.length > 0 && ` ${data.failed.length} counters could not be read.`}
+        </p>
+        <p className="stats-refresh">
+          <a href={REFRESH_URL} className="button" target="_blank" rel="noreferrer">Refresh now ↗</a>
+          <span className="smallprint">
+            Opens the deploy workflow on GitHub: press “Run workflow”, then reload this page in about two minutes.
+          </span>
         </p>
       </header>
 
